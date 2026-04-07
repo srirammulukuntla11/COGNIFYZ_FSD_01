@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>All Submissions</h1>
+        
+        <% if (submissions.length === 0) { %>
+            <div class="empty-state">
+                <p>No submissions yet. Be the first to submit a form!</p>
+                <a href="/" class="btn btn-primary">Go to Form</a>
+            </div>
+        <% } else { %>
+            <div class="submissions-count">
+                Total Submissions: <strong><%= submissions.length %></strong>
+            </div>
+            
+            <div class="submissions-list">
+                <% submissions.forEach(function(submission) { %>
+                    <div class="submission-card">
+                        <div class="submission-header">
+                            <h3>Submission #<%= submission.id %></h3>
+                            <span class="submission-date"><%= new Date(submission.date).toLocaleString() %></span>
+                        </div>
+                        <div class="submission-content">
+                            <p><strong>Name:</strong> <%= submission.name %></p>
+                            <p><strong>Email:</strong> <%= submission.email %></p>
+                            <p><strong>Message:</strong> <%= submission.message %></p>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+        
+        <div class="links">
+            <a href="/" class="btn btn-secondary">Back to Form</a>
+        </div>
+    </div>
+</body>
+</html>
