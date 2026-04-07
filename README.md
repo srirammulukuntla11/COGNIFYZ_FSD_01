@@ -1,4 +1,4 @@
-# Form Server Project - Task 1
+# Form Server Project
 
 ## Description
 Server-side rendering application with form submissions using Node.js, Express, and EJS.
